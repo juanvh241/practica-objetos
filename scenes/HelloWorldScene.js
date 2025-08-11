@@ -2,45 +2,109 @@
 
 export default class HelloWorldScene extends Phaser.Scene {
   constructor() {
-    // key of the scene
-    // the key will be used to start the scene by other scenes
     super("hello-world");
   }
+}
 
-  init() {
-    // this is called before the scene is created
-    // init variables
-    // take data passed from other scenes
-    // data object param {}
+class Figura {
+  #area;
+  #perimetro;
+  constructor(){
+    if (this.constructor === Figura) {
+      throw new Error("No se puede instanciar la clase Figura directamente");
+    }
   }
-
-  preload() {
-    // load assets
-    this.load.image("sky", "./assets/space3.png");
-    this.load.image("logo", "./assets/phaser3-logo.png");
-    this.load.image("red", "./assets/particles/red.png");
+  getArea() {
+    return 0;
   }
-
-  create() {
-    // create game objects
-    this.add.image(400, 300, "sky");
-
-    const logo = this.physics.add.image(400, 100, "logo");
-    logo.setVelocity(100, 200);
-    logo.setBounce(1, 1);
-    logo.setCollideWorldBounds(true);
-
-    // emmit particles from logo
-    const emitter = this.add.particles(0, 0, "red", {
-      speed: 100,
-      scale: { start: 1, end: 0 },
-      blendMode: "ADD",
-    });
-
-    emitter.startFollow(logo);
+  getPerimetro() {
+    return 0;
   }
-
-  update() {
-    // update game objects
+  mostrarTipo() {
+    return "figura";
   }
+}
+
+class Circulo extends Figura {
+  constructor(radio) {
+    super();
+    this.radio = radio;
+  }
+  
+  getArea() {
+    return Math.PI * this.radio * this.radio;
+  }
+  
+  getPerimetro() {
+    return 2 * Math.PI * this.radio;
+  }
+  
+  mostrarTipo() {
+    return "círculo";
+  }
+}
+
+class Rectangulo extends Figura {
+  constructor(base, altura) {
+    super();
+    this.base = base;
+    this.altura = altura;
+  }
+  
+  getArea() {
+    return this.base * this.altura;
+  }
+  
+  getPerimetro() {
+    return 2 * (this.base + this.altura);
+  }
+  
+  mostrarTipo() {
+    return "rectángulo";
+  }
+}
+
+class Triangulo extends Figura {
+  constructor(base, altura) {
+    super();
+    this.base = base;
+    this.altura = altura;
+  }
+  
+  getArea() {
+    return (this.base * this.altura) / 2;
+  }
+  
+  getPerimetro() {
+    // Asumiendo un triángulo equilátero para simplificar
+    return 3 * this.base;
+  }
+  
+  mostrarTipo() {
+    return "triángulo";
+  }
+}
+
+/* ----------------- instancias de figuras -----------------
+
+const circulo1 = new Circulo(5);
+const rectangulo1 = new Rectangulo(2, 4);
+const triangulo1 = new Triangulo(3, 4);
+
+// ----------------- mostrar resultados -----------------
+console.log(`${circulo1.mostrarTipo()} --> Area: ${circulo1.getArea()}, Perímetro: ${circulo1.getPerimetro()}`);
+console.log(`${rectangulo1.mostrarTipo()} --> Area: ${rectangulo1.getArea()}, Perímetro: ${rectangulo1.getPerimetro()}`);
+console.log(`${triangulo1.mostrarTipo()} --> Area: ${triangulo1.getArea()}, Perímetro: ${triangulo1.getPerimetro()}`);
+*/
+
+const figuras = [
+  new Rectangulo(3, 6),
+  new Circulo(5),
+  new Triangulo(3, 4),
+];
+for (let f of figuras) {
+  console.log("Figura:", f.mostrarTipo());
+  console.log("Área:", f.getArea());
+  console.log("Perímetro:", f.getPerimetro());
+  console.log("------");
 }
